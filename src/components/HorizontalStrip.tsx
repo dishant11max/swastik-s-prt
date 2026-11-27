@@ -49,7 +49,7 @@ export function HorizontalStrip({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
             const idxAttr = entry.target.getAttribute("data-panel-index");
             if (idxAttr) {
               setActiveIndex(Number(idxAttr));
@@ -58,8 +58,8 @@ export function HorizontalStrip({
         }
       },
       {
-        root: container,
-        threshold: 0.55,
+        root: window.innerWidth >= 1024 ? container : null,
+        threshold: 0.5,
       }
     );
 
@@ -86,30 +86,37 @@ export function HorizontalStrip({
   }, [activeIndex, scrollToPanel]);
 
   return (
-    <div
-      ref={containerRef}
-      aria-label="Catalogue strip"
-      className="w-full flex flex-col lg:flex-row lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:h-[100svh] strip-scroll"
-    >
-      <IntroPanel
-        onPrev={() => scrollToPanel(activeIndex - 1)}
-        onNext={() => scrollToPanel(activeIndex + 1)}
-        canPrev={activeIndex > 0}
-        canNext={activeIndex < totalPanels - 1}
-      />
+    <div className="relative w-full">
+      {/* Desktop Horizontal Scroll Progress Indicator */}
+      <div className="hidden lg:block fixed bottom-6 left-10 z-40 font-mono text-[13px] text-bone/80 bg-foliage-2/90 border border-bone/30 px-3 py-1.5 rounded-[1px] backdrop-blur-none">
+        <span>Folio {activeIndex === 0 ? "Intro" : `${activeIndex} / ${totalCategories}`}</span>
+      </div>
 
-      {categories.map((category, idx) => (
-        <CategoryPanel
-          key={category.id}
-          category={category}
-          index={idx}
-          total={totalCategories}
-          activeIndex={activeIndex}
-          panelRef={(el) => {
-            panelRefs.current[idx] = el;
-          }}
+      <div
+        ref={containerRef}
+        aria-label="Catalogue strip"
+        className="w-full flex flex-col lg:flex-row lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:h-[100svh] strip-scroll scroll-smooth"
+      >
+        <IntroPanel
+          onPrev={() => scrollToPanel(activeIndex - 1)}
+          onNext={() => scrollToPanel(activeIndex + 1)}
+          canPrev={activeIndex > 0}
+          canNext={activeIndex < totalPanels - 1}
         />
-      ))}
+
+        {categories.map((category, idx) => (
+          <CategoryPanel
+            key={category.id}
+            category={category}
+            index={idx}
+            total={totalCategories}
+            activeIndex={activeIndex}
+            panelRef={(el) => {
+              panelRefs.current[idx] = el;
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

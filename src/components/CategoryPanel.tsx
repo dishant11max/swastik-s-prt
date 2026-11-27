@@ -41,7 +41,7 @@ export function CategoryPanel({
       className="w-full lg:w-[42vw] lg:shrink-0 lg:h-[100svh] min-h-[90svh] lg:min-h-0 snap-start flex flex-col"
     >
       {/* Top 58% height: photo (no overlay, no rounded corners) or flat tinted box with code in mono */}
-      <div className="relative h-[46svh] lg:h-[58%] w-full overflow-hidden shrink-0">
+      <div className="relative h-[44svh] lg:h-[58%] w-full overflow-hidden shrink-0">
         {category.image ? (
           <Image
             src={category.image}
@@ -53,9 +53,10 @@ export function CategoryPanel({
           <div
             role="img"
             aria-label={category.imageAlt}
-            className={`w-full h-full flex items-center justify-center p-6 ${photoBoxClasses}`}
+            className={`w-full h-full flex flex-col items-center justify-center p-6 ${photoBoxClasses}`}
           >
-            <span className="font-mono text-[14px]">{category.code}</span>
+            <span className="font-mono text-[11px] uppercase tracking-wider opacity-70 mb-1">Specification Plate</span>
+            <span className="font-mono text-[16px] font-semibold">{category.code}</span>
           </div>
         )}
       </div>
@@ -65,18 +66,18 @@ export function CategoryPanel({
         className={`flex-1 lg:h-[42%] p-6 sm:p-8 lg:p-[40px] flex flex-col justify-between ${groundClasses}`}
       >
         {/* Top row: Two-column list of 4 sub-links + Circular WhatsApp button top-right */}
-        <div className="flex items-start justify-between gap-6">
-          <ul className="grid grid-cols-2 gap-x-6 flex-1">
+        <div className="flex items-start justify-between gap-4 sm:gap-6">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 flex-1">
             {category.subLinks.map((sub) => (
               <li key={sub.label}>
                 <Link
                   href={sub.href}
-                  className="group flex items-center justify-between py-[14px] text-[16px] leading-[1.5] hairline-b hover:border-current transition-colors duration-150"
+                  className="group flex items-center justify-between py-2.5 sm:py-[14px] text-[15px] sm:text-[16px] leading-[1.4] hairline-b hover:border-current transition-colors duration-150"
                 >
-                  <span>{sub.label}</span>
+                  <span className="truncate pr-2">{sub.label}</span>
                   <span
                     aria-hidden="true"
-                    className="transition-transform duration-150 group-hover:translate-x-[4px]"
+                    className="transition-transform duration-150 group-hover:translate-x-[4px] shrink-0"
                   >
                     &gt;
                   </span>
@@ -91,7 +92,7 @@ export function CategoryPanel({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Message on WhatsApp about ${category.name}`}
-            className="w-[56px] h-[56px] shrink-0 rounded-full border border-current/40 hover:border-current flex items-center justify-center transition-colors duration-150"
+            className="w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] shrink-0 rounded-full border border-current/40 hover:border-current flex items-center justify-center transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-current"
           >
             <svg
               aria-hidden="true"
@@ -106,14 +107,14 @@ export function CategoryPanel({
         {/* Bottom row: Category title + mono counter left, small descriptor right */}
         <div className="flex items-end justify-between gap-4 pt-4">
           <div>
-            <h2 className="font-medium text-[clamp(44px,5.5vw,96px)] leading-[1] tracking-[-0.02em]">
+            <h2 className="font-medium text-[clamp(36px,5.2vw,96px)] leading-[1] tracking-[-0.02em]">
               {category.name}
             </h2>
             <p className="font-mono text-[14px] mt-2" aria-current={isActive ? "step" : undefined}>
               {index + 1} / {total}
             </p>
           </div>
-          <p className="text-[14px] text-right">{category.descriptor}</p>
+          <p className="text-[13px] sm:text-[14px] text-right font-medium max-w-[140px] sm:max-w-none">{category.descriptor}</p>
         </div>
       </div>
     </article>

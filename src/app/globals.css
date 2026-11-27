@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --foliage: #2C3323;
+  --foliage-2: #3A4330;
+  --olive: #AAB35A;
+  --olive-deep: #8F9848;
+  --bone: #E9EBD8;
+}
+
+@theme inline {
+  --color-foliage: var(--foliage);
+  --color-foliage-2: var(--foliage-2);
+  --color-olive: var(--olive);
+  --color-olive-deep: var(--olive-deep);
+  --color-bone: var(--bone);
+
+  --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--foliage);
+  color: var(--bone);
+  font-family: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Visible 2px focus rings in bone or foliage depending on context */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 1px hairline at 40% opacity of currentColor */
+.hairline-b {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.hairline-t {
+  border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.hairline-r {
+  border-right: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.hairline-all {
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+/* Hide horizontal scrollbar on desktop strip while preserving native scroll-snap */
+.strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+.strip-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Section entry: 400ms fade + 8px rise, honouring prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .section-enter {
+    animation: sectionEnter 400ms ease-out forwards;
+  }
+
+  @keyframes sectionEnter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

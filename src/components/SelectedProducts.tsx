@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { PRODUCTS } from "@/data/products";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { buildWhatsAppLink, buildWhatsAppListLink } from "@/lib/whatsapp";
 
 const CATEGORY_FILTERS = [
   { label: "All Items", value: "ALL" },
@@ -17,6 +17,18 @@ const CATEGORY_FILTERS = [
 export function SelectedProducts() {
   const [selectedCategory, setSelectedCategory] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    const handleFilter = (e: Event) => {
+      const custom = e as CustomEvent<string>;
+      if (custom.detail) {
+        setSelectedCategory(custom.detail);
+      }
+    };
+    window.addEventListener("filter-category", handleFilter);
+    return () => window.removeEventListener("filter-category", handleFilter);
+  }, []);
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((product) => {
@@ -29,11 +41,27 @@ export function SelectedProducts() {
         product.name.toLowerCase().includes(query) ||
         product.brand.toLowerCase().includes(query) ||
         product.code.toLowerCase().includes(query) ||
-        product.specification.toLowerCase().includes(query);
+        product.specification.toLowerCase().includes(query) ||
+        (product.variants?.some((v) => v.toLowerCase().includes(query)) ?? false);
 
       return matchesCategory && matchesQuery;
     });
   }, [selectedCategory, searchQuery]);
+
+  const selectedProducts = useMemo(
+    () => PRODUCTS.filter((p) => selectedIds.includes(p.id)),
+    [selectedIds]
+  );
+
+  const toggleItem = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const listWhatsappUrl = buildWhatsAppListLink(
+    selectedProducts.map((p) => ({ name: p.name, code: p.code }))
+  );
 
   return (
     <section
@@ -66,7 +94,7 @@ export function SelectedProducts() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Godrej, Hettich, Century..."
+              placeholder="Search Godrej, Hettich, 19mm..."
               className="w-full min-h-[44px] md:min-h-0 bg-surface border border-border text-text text-[16px] md:text-[14px] px-3 py-2 md:py-1.5 rounded-[1px] placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
             />
             {searchQuery && (
@@ -102,7 +130,7 @@ export function SelectedProducts() {
           </div>
         </div>
 
-        {/* 1px-ruled index list, NOT a card grid */}
+        {/* 1px-ruled index list */}
         <ul className="divide-y divide-border hairline-b">
           {filteredProducts.map((product) => {
             const whatsappUrl = buildWhatsAppLink({
@@ -110,15 +138,24 @@ export function SelectedProducts() {
               code: product.code,
             });
             const shortCategory = product.category.split(" ")[0];
+            const isAdded = selectedIds.includes(product.id);
+            const variantSummary =
+              product.variants && product.variants.length > 1
+                ? `${product.variants[0]}–${product.variants[product.variants.length - 1]}`
+                : product.variants?.[0];
 
             return (
               <li
                 key={product.id}
-                className="group flex flex-row items-center justify-between gap-4 p-[16px] md:py-5 md:px-4 hover:bg-surface transition-colors duration-150"
+                className="group flex flex-row items-center justify-between gap-3 md:gap-4 p-[16px] md:py-5 md:px-4 hover:bg-surface transition-colors duration-150"
               >
-                <div className="flex items-center gap-4 md:gap-6 min-w-0 flex-1">
-                  {/* Small 80x80 thumbnail: hidden on mobile (<768px) */}
-                  <div className="hidden md:flex relative w-[80px] h-[80px] shrink-0 bg-surface overflow-hidden flex-col items-center justify-center border border-border group-hover:border-accent transition-colors duration-150">
+                <div className="flex items-center gap-3 md:gap-6 min-w-0 flex-1">
+                  {/* Thumbnail: 56x56 on mobile, 80x80 on desktop */}
+                  <div
+                    className={`${
+                      product.image ? "flex" : "hidden md:flex"
+                    } relative w-[56px] h-[56px] md:w-[80px] md:h-[80px] shrink-0 bg-surface overflow-hidden flex-col items-center justify-center border border-border group-hover:border-accent transition-colors duration-150`}
+                  >
                     {product.image ? (
                       <Image
                         src={product.image}
@@ -141,7 +178,7 @@ export function SelectedProducts() {
                   {/* Product details */}
                   <div className="flex flex-col gap-1 flex-1 min-w-0">
                     {/* Mobile: single merged tag */}
-                    <span className="md:hidden font-mono text-[13px] text-muted uppercase tracking-wider">
+                    <span className="md:hidden font-mono text-[13px] text-muted uppercase tracking-wider truncate">
                       {product.brand} &middot; {shortCategory}
                     </span>
 
@@ -159,26 +196,58 @@ export function SelectedProducts() {
                       {product.name}
                     </h3>
 
-                    {/* Mobile: code once, small, in --muted under the title */}
-                    <span className="md:hidden font-mono text-[13px] text-muted">
+                    {/* Mobile: code + compact size range */}
+                    <span className="md:hidden font-mono text-[13px] text-muted truncate">
                       {product.code}
+                      {variantSummary ? ` · ${variantSummary}` : ""}
                     </span>
 
-                    {/* Desktop: specification description */}
+                    {/* Desktop: specification + size/pack variants */}
                     <p className="hidden md:block text-[13px] text-muted leading-relaxed line-clamp-2">
                       {product.specification}
                     </p>
+                    {product.variants && product.variants.length > 0 && (
+                      <div className="hidden md:flex flex-wrap items-center gap-1.5 pt-1">
+                        {product.variants.map((variant) => (
+                          <span
+                            key={variant}
+                            className="font-mono text-[11px] text-muted px-1.5 py-0.5 border border-border bg-bg rounded-[1px]"
+                          >
+                            {variant}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Right side: Desktop Item Code + WhatsApp Circle Button */}
-                <div className="flex items-center justify-end gap-4 shrink-0">
-                  <div className="hidden md:block text-right">
+                {/* Right side: Desktop Item Code + Add to List + WhatsApp Circle Button */}
+                <div className="flex items-center justify-end gap-2 md:gap-3 shrink-0">
+                  <div className="hidden md:block text-right mr-1">
                     <span className="block font-mono text-[11px] text-muted uppercase">Item Code</span>
                     <span className="font-mono text-[13px] text-text font-semibold">{product.code}</span>
                   </div>
 
-                  {/* WhatsApp circle button: clay fill with dark icon, min 44x44 */}
+                  {/* Multi-item Requirement Sheet toggle button */}
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(product.id)}
+                    aria-pressed={isAdded}
+                    aria-label={
+                      isAdded
+                        ? `Remove ${product.name} from enquiry list`
+                        : `Add ${product.name} to enquiry list`
+                    }
+                    className={`w-[44px] h-[44px] min-w-[44px] min-h-[44px] shrink-0 rounded-full border font-mono text-[16px] flex items-center justify-center transition-colors duration-150 cursor-pointer ${
+                      isAdded
+                        ? "bg-text text-bg border-text font-semibold"
+                        : "bg-transparent text-text border-border hover:border-text"
+                    }`}
+                  >
+                    {isAdded ? "✓" : "+"}
+                  </button>
+
+                  {/* WhatsApp circle button: oxblood fill with bone icon, min 44x44 */}
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -206,6 +275,46 @@ export function SelectedProducts() {
           )}
         </ul>
       </div>
+
+      {/* Sticky Multi-Item Requirement Sheet Bar */}
+      {selectedProducts.length > 0 && (
+        <div
+          role="region"
+          aria-label="Enquiry requirement list"
+          className="fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border px-[20px] py-3 md:px-10"
+        >
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center justify-between sm:justify-start gap-3 min-w-0">
+              <span className="font-mono text-[13px] text-text font-medium shrink-0">
+                {selectedProducts.length}{" "}
+                {selectedProducts.length === 1 ? "item" : "items"} in list
+              </span>
+              <span className="font-mono text-[13px] text-muted truncate">
+                {selectedProducts.map((p) => p.code).join(", ")}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSelectedIds([])}
+                className="min-h-[44px] px-3 text-[14px] text-muted hover:text-text font-mono cursor-pointer"
+              >
+                Clear
+              </button>
+              <a
+                href={listWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-accent text-on-accent font-medium min-h-[44px] px-5 py-2 text-[15px] hover:opacity-90 transition-opacity"
+              >
+                <span>Send List on WhatsApp</span>
+                <span aria-hidden="true">&gt;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

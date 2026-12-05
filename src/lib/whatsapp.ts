@@ -15,3 +15,10 @@ export function buildWhatsAppLink(target?: WhatsAppTarget): string {
 
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
+
+export function buildWhatsAppListLink(items: WhatsAppTarget[]): string {
+  const number = getWhatsAppNumber();
+  const lines = items.map((item, idx) => `${idx + 1}. ${item.name} (${item.code})`);
+  const text = `Hello Swastik Acharya, please share rates & availability for:\n${lines.join("\n")}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}

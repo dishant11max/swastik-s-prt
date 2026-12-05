@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Category } from "@/data/categories";
@@ -40,8 +42,12 @@ export function CategoryPanel({
       aria-label={category.name}
       className="w-full shrink-0 lg:w-[42vw] lg:h-[100svh] snap-start flex flex-col overflow-hidden"
     >
-      {/* Top 52% height on desktop: photo or Specification Plate (hidden on mobile <768px) */}
-      <div className="hidden md:block relative md:h-[40svh] lg:h-[52%] w-full overflow-hidden shrink-0">
+      {/* Top 52% height on desktop, 220px banner on mobile when image is present */}
+      <div
+        className={`${
+          category.image ? "block" : "hidden md:block"
+        } relative h-[220px] md:h-[40svh] lg:h-[52%] w-full overflow-hidden shrink-0`}
+      >
         {category.image ? (
           <Image
             src={category.image}
@@ -72,6 +78,13 @@ export function CategoryPanel({
               <li key={sub.label} className="min-w-0">
                 <Link
                   href={sub.href}
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("filter-category", {
+                        detail: category.filterCategory,
+                      })
+                    );
+                  }}
                   className="group flex items-center justify-between min-h-[44px] md:min-h-0 py-2.5 md:py-2.5 text-[16px] md:text-[15px] leading-[1.35] border-b border-current/30 hover:border-current transition-colors duration-150"
                 >
                   <span className="truncate pr-2">{sub.label}</span>

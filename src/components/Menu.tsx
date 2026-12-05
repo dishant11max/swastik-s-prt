@@ -170,7 +170,14 @@ export function Menu() {
                   <Link
                     key={cat.id}
                     href="#products"
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent("filter-category", {
+                          detail: cat.filterCategory,
+                        })
+                      );
+                      setOpen(false);
+                    }}
                     className="flex items-center justify-between py-2 border-b border-on-accent/20 last:border-b-0 text-[15px] hover:opacity-75 transition-opacity min-h-[44px] md:min-h-0"
                   >
                     <span>

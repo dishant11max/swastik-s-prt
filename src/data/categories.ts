@@ -7,6 +7,7 @@ export interface Category {
   id: string;
   slug: string;
   name: string;
+  filterCategory: string;
   code: string;
   descriptor: string;
   image?: string;
@@ -20,8 +21,10 @@ export const CATEGORIES: Category[] = [
     id: "cat-01",
     slug: "locks",
     name: "Locks & Security",
+    filterCategory: "Locks & Security",
     code: "CAT-LK-01",
     descriptor: "Godrej & Dorset Systems",
+    image: "/images/godrej-navtal.webp",
     imageAlt: "Godrej and Dorset architectural locks and brass padlocks",
     theme: "accent",
     subLinks: [
@@ -35,8 +38,10 @@ export const CATEGORIES: Category[] = [
     id: "cat-02",
     slug: "plywood-timber",
     name: "Plywood & Timber",
+    filterCategory: "Plywood & Timber",
     code: "CAT-PL-02",
     descriptor: "Century, Greenply & Saburi",
+    image: "/images/centuryply-prime.webp",
     imageAlt: "Calibrated Century, Greenply and Saburi Scout Gold plywood",
     theme: "dark",
     subLinks: [
@@ -50,8 +55,10 @@ export const CATEGORIES: Category[] = [
     id: "cat-03",
     slug: "hardware-fittings",
     name: "Hardware & Fittings",
+    filterCategory: "Hardware & Fittings",
     code: "CAT-HW-03",
     descriptor: "Hettich & Krivan Hardware",
+    image: "/images/hettich-sensys.jpg",
     imageAlt: "Hettich soft-close hinges, drawer channels and Krivan tower bolts",
     theme: "accent",
     subLinks: [
@@ -65,8 +72,10 @@ export const CATEGORIES: Category[] = [
     id: "cat-04",
     slug: "adhesives",
     name: "Adhesives & Resin",
+    filterCategory: "Adhesives & Chemicals",
     code: "CAT-AD-04",
     descriptor: "Pidilite Fevicol Range",
+    image: "/images/fevicol-marine.webp",
     imageAlt: "Pidilite Fevicol Marine, SH synthetic resin and HeatX contact adhesives",
     theme: "dark",
     subLinks: [
@@ -80,8 +89,10 @@ export const CATEGORIES: Category[] = [
     id: "cat-05",
     slug: "profiles-raw-stock",
     name: "Profiles & Raw Stock",
+    filterCategory: "Profiles & Raw Stock",
     code: "CAT-RM-05",
     descriptor: "Slimline & Nami Systems",
+    image: "/images/aluminium-profile.jpg",
     imageAlt: "Slimline aluminium profiles, Nami hardware and structural fittings",
     theme: "accent",
     subLinks: [

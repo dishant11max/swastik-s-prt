@@ -39,29 +39,49 @@ export function SelectedProducts() {
     <section
       id="products"
       aria-labelledby="selected-products-heading"
-      className="bg-foliage text-bone py-16 sm:py-24 px-6 sm:px-10 hairline-t section-enter"
+      className="bg-bg text-text py-12 md:py-24 px-[20px] md:px-10 hairline-t"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Header with Title and Counter */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 hairline-b">
+        {/* Header with Title and Counter (counter hidden on mobile) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 md:pb-8 hairline-b">
           <div>
-            <p className="text-[14px] text-olive mb-2">Inventory catalogue &middot; Authorized dealer</p>
+            <p className="text-[14px] text-muted mb-2">Inventory catalogue &middot; Authorized dealer</p>
             <h2
               id="selected-products-heading"
-              className="font-medium text-[clamp(44px,5.5vw,96px)] leading-[1] tracking-[-0.02em]"
+              className="font-medium text-[2rem] md:text-[clamp(44px,5.5vw,96px)] leading-[1.05] md:leading-[1] tracking-[-0.02em]"
             >
               Selected products
             </h2>
           </div>
-          <p className="font-mono text-[14px] text-bone/80">
+          <p className="hidden md:block font-mono text-[14px] text-muted">
             Showing {filteredProducts.length} of {PRODUCTS.length} items
           </p>
         </div>
 
-        {/* Filter Bar & Search: Mobile scrollable & responsive */}
-        <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hairline-b">
-          {/* Category filter pills */}
-          <div className="flex items-center gap-2 overflow-x-auto strip-scroll pb-2 md:pb-0">
+        {/* Filter Bar & Search: Search full-width above chips on mobile */}
+        <div className="py-4 md:py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 hairline-b">
+          {/* Quick search input (first on mobile, right on desktop) */}
+          <div className="relative w-full md:w-72 shrink-0 md:order-2">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search Godrej, Hettich, Century..."
+              className="w-full min-h-[44px] md:min-h-0 bg-surface border border-border text-text text-[16px] md:text-[14px] px-3 py-2 md:py-1.5 rounded-[1px] placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 min-h-[36px] px-1 text-muted hover:text-text text-[13px] font-mono cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          {/* Category filter chips: single horizontally scrollable row, no wrap, no shrink */}
+          <div className="md:order-1 flex items-center gap-2 overflow-x-auto flex-nowrap strip-scroll min-w-0">
             {CATEGORY_FILTERS.map((cat) => {
               const isActive = selectedCategory === cat.value;
               return (
@@ -69,10 +89,10 @@ export function SelectedProducts() {
                   key={cat.value}
                   type="button"
                   onClick={() => setSelectedCategory(cat.value)}
-                  className={`text-[13px] px-3 py-1.5 whitespace-nowrap transition-colors duration-150 rounded-[1px] cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap min-h-[44px] md:min-h-0 text-[14px] md:text-[13px] px-3 py-1.5 transition-colors duration-150 rounded-[1px] cursor-pointer ${
                     isActive
-                      ? "bg-olive text-foliage font-medium"
-                      : "bg-foliage-2 text-bone/80 hover:text-bone hover:bg-foliage-2/80"
+                      ? "bg-accent text-on-accent font-medium"
+                      : "bg-surface text-text hover:bg-surface/80"
                   }`}
                 >
                   {cat.label}
@@ -80,44 +100,25 @@ export function SelectedProducts() {
               );
             })}
           </div>
-
-          {/* Quick search input */}
-          <div className="relative w-full md:w-72 shrink-0">
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Godrej, Hettich, Century..."
-              className="w-full bg-foliage-2 border border-bone/30 text-bone text-[14px] px-3 py-1.5 rounded-[1px] placeholder:text-bone/40 focus:outline-none focus:border-olive transition-colors"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-bone/60 hover:text-bone text-[12px] font-mono"
-              >
-                Clear
-              </button>
-            )}
-          </div>
         </div>
 
         {/* 1px-ruled index list, NOT a card grid */}
-        <ul className="divide-y divide-bone/40 hairline-b transition-all duration-300">
+        <ul className="divide-y divide-border hairline-b">
           {filteredProducts.map((product) => {
             const whatsappUrl = buildWhatsAppLink({
               name: product.name,
               code: product.code,
             });
+            const shortCategory = product.category.split(" ")[0];
 
             return (
               <li
                 key={product.id}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6 py-5 px-3 sm:px-4 hover:bg-foliage-2 transition-colors duration-150"
+                className="group flex flex-row items-center justify-between gap-4 p-[16px] md:py-5 md:px-4 hover:bg-surface transition-colors duration-150"
               >
-                <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0 flex-1">
-                  {/* Small 80x80 thumbnail: photo or flat tinted box with code in mono */}
-                  <div className="relative w-[80px] h-[80px] shrink-0 bg-foliage-2 overflow-hidden flex flex-col items-center justify-center border border-bone/20 group-hover:border-olive transition-colors duration-150">
+                <div className="flex items-center gap-4 md:gap-6 min-w-0 flex-1">
+                  {/* Small 80x80 thumbnail: hidden on mobile (<768px) */}
+                  <div className="hidden md:flex relative w-[80px] h-[80px] shrink-0 bg-surface overflow-hidden flex-col items-center justify-center border border-border group-hover:border-accent transition-colors duration-150">
                     {product.image ? (
                       <Image
                         src={product.image}
@@ -127,10 +128,10 @@ export function SelectedProducts() {
                       />
                     ) : (
                       <>
-                        <span className="font-mono text-[10px] text-olive uppercase tracking-wider mb-0.5">
+                        <span className="font-mono text-[11px] text-muted uppercase tracking-wider mb-0.5">
                           {product.brand.split(" ")[0]}
                         </span>
-                        <span className="font-mono text-[11px] text-bone font-medium text-center px-1">
+                        <span className="font-mono text-[11px] text-text font-medium text-center px-1">
                           {product.code}
                         </span>
                       </>
@@ -139,39 +140,51 @@ export function SelectedProducts() {
 
                   {/* Product details */}
                   <div className="flex flex-col gap-1 flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[12px] font-mono text-olive uppercase tracking-wider px-1.5 py-0.5 bg-foliage border border-olive/30 rounded-[1px]">
+                    {/* Mobile: single merged tag */}
+                    <span className="md:hidden font-mono text-[13px] text-muted uppercase tracking-wider">
+                      {product.brand} &middot; {shortCategory}
+                    </span>
+
+                    {/* Desktop: brand and category labels */}
+                    <div className="hidden md:flex flex-wrap items-center gap-2">
+                      <span className="text-[12px] font-mono text-text uppercase tracking-wider px-1.5 py-0.5 bg-bg border border-border rounded-[1px]">
                         {product.brand}
                       </span>
-                      <span className="text-[12px] font-mono text-bone/60">
+                      <span className="text-[12px] font-mono text-muted">
                         {product.category}
                       </span>
                     </div>
 
-                    <h3 className="text-[17px] sm:text-[18px] font-medium leading-[1.3] text-bone group-hover:text-olive transition-colors duration-150">
+                    <h3 className="text-[16px] md:text-[18px] font-medium leading-[1.3] text-text">
                       {product.name}
                     </h3>
 
-                    <p className="text-[13px] text-bone/70 leading-relaxed line-clamp-2">
+                    {/* Mobile: code once, small, in --muted under the title */}
+                    <span className="md:hidden font-mono text-[13px] text-muted">
+                      {product.code}
+                    </span>
+
+                    {/* Desktop: specification description */}
+                    <p className="hidden md:block text-[13px] text-muted leading-relaxed line-clamp-2">
                       {product.specification}
                     </p>
                   </div>
                 </div>
 
-                {/* Mobile & Desktop action row: Mono Code + WhatsApp Circle Button */}
-                <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t border-bone/20 sm:border-t-0">
-                  <div className="text-left sm:text-right">
-                    <span className="block font-mono text-[11px] text-bone/50 uppercase">Item Code</span>
-                    <span className="font-mono text-[13px] text-bone font-semibold">{product.code}</span>
+                {/* Right side: Desktop Item Code + WhatsApp Circle Button */}
+                <div className="flex items-center justify-end gap-4 shrink-0">
+                  <div className="hidden md:block text-right">
+                    <span className="block font-mono text-[11px] text-muted uppercase">Item Code</span>
+                    <span className="font-mono text-[13px] text-text font-semibold">{product.code}</span>
                   </div>
 
-                  {/* WhatsApp circle button at far right (min 44x44) */}
+                  {/* WhatsApp circle button: clay fill with dark icon, min 44x44 */}
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Ask about ${product.name} on WhatsApp`}
-                    className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] shrink-0 rounded-full border border-bone/40 group-hover:border-olive group-hover:bg-olive group-hover:text-foliage flex items-center justify-center text-bone transition-all duration-150 focus-visible:ring-2 focus-visible:ring-olive"
+                    className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] shrink-0 rounded-full bg-accent text-on-accent flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-150 focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <svg
                       aria-hidden="true"
@@ -187,7 +200,7 @@ export function SelectedProducts() {
           })}
 
           {filteredProducts.length === 0 && (
-            <li className="py-12 text-center text-bone/60 font-mono text-[14px]">
+            <li className="py-12 text-center text-muted font-mono text-[14px]">
               No products found matching &ldquo;{searchQuery}&rdquo;. Clear filter to see all stock.
             </li>
           )}

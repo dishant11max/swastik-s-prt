@@ -5,19 +5,28 @@ import { SelectedProducts } from "@/components/SelectedProducts";
 import { HowToOrder } from "@/components/HowToOrder";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { Reveal } from "@/components/Reveal";
+import { Snowfall } from "@/components/Snowfall";
 
 export default function HomePage() {
   return (
     <>
+      <Snowfall />
       <Menu />
       <main>
         <HorizontalStrip
           categories={CATEGORIES}
           totalCategories={CATEGORIES.length}
         />
-        <SelectedProducts />
-        <HowToOrder />
-        <ContactSection />
+        <Reveal>
+          <SelectedProducts />
+        </Reveal>
+        <Reveal>
+          <HowToOrder />
+        </Reveal>
+        <Reveal>
+          <ContactSection />
+        </Reveal>
       </main>
       <Footer />
     </>

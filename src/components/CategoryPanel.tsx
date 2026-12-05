@@ -18,13 +18,13 @@ export function CategoryPanel({
   activeIndex,
   panelRef,
 }: CategoryPanelProps) {
-  const isOlive = category.theme === "olive";
-  const groundClasses = isOlive
-    ? "bg-olive text-foliage"
-    : "bg-foliage text-bone";
-  const photoBoxClasses = isOlive
-    ? "bg-foliage-2 text-bone"
-    : "bg-olive-deep text-foliage";
+  const isAccent = category.theme === "accent";
+  const groundClasses = isAccent
+    ? "bg-accent text-on-accent"
+    : "bg-bg text-text";
+  const photoBoxClasses = isAccent
+    ? "bg-surface text-text"
+    : "bg-accent text-on-accent";
 
   const whatsappUrl = buildWhatsAppLink({
     name: category.name,
@@ -38,16 +38,16 @@ export function CategoryPanel({
       ref={panelRef}
       data-panel-index={index + 1}
       aria-label={category.name}
-      className="w-full lg:w-[42vw] lg:shrink-0 lg:h-[100svh] min-h-[90svh] lg:min-h-0 snap-start flex flex-col"
+      className="w-full shrink-0 lg:w-[42vw] lg:h-[100svh] snap-start flex flex-col overflow-hidden"
     >
-      {/* Top 58% height: photo (no overlay, no rounded corners) or flat tinted box with code in mono */}
-      <div className="relative h-[44svh] lg:h-[58%] w-full overflow-hidden shrink-0">
+      {/* Top 52% height on desktop: photo or Specification Plate (hidden on mobile <768px) */}
+      <div className="hidden md:block relative md:h-[40svh] lg:h-[52%] w-full overflow-hidden shrink-0">
         {category.image ? (
           <Image
             src={category.image}
             alt={category.imageAlt}
             fill
-            className="object-cover"
+            className="object-cover transition-transform duration-500 hover:scale-[1.03]"
           />
         ) : (
           <div
@@ -55,24 +55,24 @@ export function CategoryPanel({
             aria-label={category.imageAlt}
             className={`w-full h-full flex flex-col items-center justify-center p-6 ${photoBoxClasses}`}
           >
-            <span className="font-mono text-[11px] uppercase tracking-wider opacity-70 mb-1">Specification Plate</span>
-            <span className="font-mono text-[16px] font-semibold">{category.code}</span>
+            <span className="font-mono text-[13px] uppercase tracking-wider opacity-80 mb-1">Specification Plate</span>
+            <span className="font-mono text-[16px] font-medium">{category.code}</span>
           </div>
         )}
       </div>
 
-      {/* Lower 42%: solid ground (alternate foliage / olive), padding 40px */}
+      {/* Lower 48% on desktop: solid ground (alternate dark / oxblood) */}
       <div
-        className={`flex-1 lg:h-[42%] p-6 sm:p-8 lg:p-[40px] flex flex-col justify-between ${groundClasses}`}
+        className={`flex-1 lg:h-[48%] px-[20px] py-12 md:p-7 lg:p-8 flex flex-col justify-between overflow-hidden ${groundClasses}`}
       >
         {/* Top row: Two-column list of 4 sub-links + Circular WhatsApp button top-right */}
-        <div className="flex items-start justify-between gap-4 sm:gap-6">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 flex-1">
+        <div className="flex items-start justify-between gap-4 sm:gap-5">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-0.5 flex-1 min-w-0">
             {category.subLinks.map((sub) => (
-              <li key={sub.label}>
+              <li key={sub.label} className="min-w-0">
                 <Link
                   href={sub.href}
-                  className="group flex items-center justify-between py-2.5 sm:py-[14px] text-[15px] sm:text-[16px] leading-[1.4] hairline-b hover:border-current transition-colors duration-150"
+                  className="group flex items-center justify-between min-h-[44px] md:min-h-0 py-2.5 md:py-2.5 text-[16px] md:text-[15px] leading-[1.35] border-b border-current/30 hover:border-current transition-colors duration-150"
                 >
                   <span className="truncate pr-2">{sub.label}</span>
                   <span
@@ -86,13 +86,15 @@ export function CategoryPanel({
             ))}
           </ul>
 
-          {/* Circular button: 56px, 1px border, monochrome WhatsApp glyph */}
+          {/* Circular button: oxblood fill with bone icon */}
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Message on WhatsApp about ${category.name}`}
-            className="w-[50px] h-[50px] sm:w-[56px] sm:h-[56px] shrink-0 rounded-full border border-current/40 hover:border-current flex items-center justify-center transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-current"
+            className={`w-[48px] h-[48px] md:w-[52px] md:h-[52px] shrink-0 rounded-full bg-accent text-on-accent flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-current ${
+              isAccent ? "border border-on-accent/40" : ""
+            }`}
           >
             <svg
               aria-hidden="true"
@@ -104,17 +106,17 @@ export function CategoryPanel({
           </a>
         </div>
 
-        {/* Bottom row: Category title + mono counter left, small descriptor right */}
+        {/* Bottom row: Category title + mono counter (hidden on mobile) left, small descriptor right */}
         <div className="flex items-end justify-between gap-4 pt-4">
-          <div>
-            <h2 className="font-medium text-[clamp(36px,5.2vw,96px)] leading-[1] tracking-[-0.02em]">
+          <div className="min-w-0">
+            <h2 className="font-medium text-[2rem] md:text-[clamp(28px,3.4vw,60px)] leading-[1.02] tracking-[-0.02em]">
               {category.name}
             </h2>
-            <p className="font-mono text-[14px] mt-2" aria-current={isActive ? "step" : undefined}>
+            <p className="hidden md:block font-mono text-[13px] mt-1.5 opacity-85" aria-current={isActive ? "step" : undefined}>
               {index + 1} / {total}
             </p>
           </div>
-          <p className="text-[13px] sm:text-[14px] text-right font-medium max-w-[140px] sm:max-w-none">{category.descriptor}</p>
+          <p className="text-[13px] md:text-[14px] text-right font-medium max-w-[140px] sm:max-w-[180px] shrink-0">{category.descriptor}</p>
         </div>
       </div>
     </article>

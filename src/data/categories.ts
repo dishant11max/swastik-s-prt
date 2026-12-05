@@ -11,7 +11,7 @@ export interface Category {
   descriptor: string;
   image?: string;
   imageAlt: string;
-  theme: "foliage" | "olive";
+  theme: "dark" | "accent";
   subLinks: [CategorySubLink, CategorySubLink, CategorySubLink, CategorySubLink];
 }
 
@@ -23,7 +23,7 @@ export const CATEGORIES: Category[] = [
     code: "CAT-LK-01",
     descriptor: "Godrej & Dorset Systems",
     imageAlt: "Godrej and Dorset architectural locks and brass padlocks",
-    theme: "olive",
+    theme: "accent",
     subLinks: [
       { label: "Godrej Nav-Tal padlocks", href: "#products" },
       { label: "Dorset mortise handlesets", href: "#products" },
@@ -38,7 +38,7 @@ export const CATEGORIES: Category[] = [
     code: "CAT-PL-02",
     descriptor: "Century, Greenply & Saburi",
     imageAlt: "Calibrated Century, Greenply and Saburi Scout Gold plywood",
-    theme: "foliage",
+    theme: "dark",
     subLinks: [
       { label: "CenturyPly Club Prime BWP", href: "#products" },
       { label: "Greenply marine grade ply", href: "#products" },
@@ -53,7 +53,7 @@ export const CATEGORIES: Category[] = [
     code: "CAT-HW-03",
     descriptor: "Hettich & Krivan Hardware",
     imageAlt: "Hettich soft-close hinges, drawer channels and Krivan tower bolts",
-    theme: "olive",
+    theme: "accent",
     subLinks: [
       { label: "Hettich soft-close hinges", href: "#products" },
       { label: "Telescopic drawer channels", href: "#products" },
@@ -68,7 +68,7 @@ export const CATEGORIES: Category[] = [
     code: "CAT-AD-04",
     descriptor: "Pidilite Fevicol Range",
     imageAlt: "Pidilite Fevicol Marine, SH synthetic resin and HeatX contact adhesives",
-    theme: "foliage",
+    theme: "dark",
     subLinks: [
       { label: "Fevicol Marine waterproof", href: "#products" },
       { label: "Fevicol SH synthetic resin", href: "#products" },
@@ -83,7 +83,7 @@ export const CATEGORIES: Category[] = [
     code: "CAT-RM-05",
     descriptor: "Slimline & Nami Systems",
     imageAlt: "Slimline aluminium profiles, Nami hardware and structural fittings",
-    theme: "olive",
+    theme: "accent",
     subLinks: [
       { label: "Slimline aluminium profiles", href: "#products" },
       { label: "Nami architectural fittings", href: "#products" },

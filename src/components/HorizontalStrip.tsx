@@ -17,6 +17,7 @@ export function HorizontalStrip({
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [scrolledDown, setScrolledDown] = useState(false);
 
   const totalPanels = 1 + categories.length;
 
@@ -41,6 +42,16 @@ export function HorizontalStrip({
     [totalPanels]
   );
 
+  // Hide Folio badge when user scrolls down past the hero strip
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolledDown(window.scrollY > 80);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   // IntersectionObserver updates the active panel counter as panels scroll into view
   useEffect(() => {
     const container = containerRef.current;
@@ -58,7 +69,7 @@ export function HorizontalStrip({
         }
       },
       {
-        root: window.innerWidth >= 1024 ? container : null,
+        root: container,
         threshold: 0.5,
       }
     );
@@ -87,15 +98,19 @@ export function HorizontalStrip({
 
   return (
     <div className="relative w-full">
-      {/* Desktop Horizontal Scroll Progress Indicator */}
-      <div className="hidden lg:block fixed bottom-6 left-10 z-40 font-mono text-[13px] text-bone/80 bg-foliage-2/90 border border-bone/30 px-3 py-1.5 rounded-[1px] backdrop-blur-none">
+      {/* Desktop Horizontal Scroll Progress Indicator — hidden on mobile and fades out on vertical scroll */}
+      <div
+        className={`hidden md:block absolute bottom-5 left-10 z-40 font-mono text-[13px] text-text bg-surface border border-border px-3 py-1.5 rounded-[1px] transition-opacity duration-200 pointer-events-none ${
+          scrolledDown ? "opacity-0" : "opacity-100"
+        }`}
+      >
         <span>Folio {activeIndex === 0 ? "Intro" : `${activeIndex} / ${totalCategories}`}</span>
       </div>
 
       <div
         ref={containerRef}
         aria-label="Catalogue strip"
-        className="w-full flex flex-col lg:flex-row lg:overflow-x-auto lg:snap-x lg:snap-mandatory lg:h-[100svh] strip-scroll scroll-smooth"
+        className="w-full flex flex-row overflow-x-auto snap-x snap-mandatory lg:h-[100svh] strip-scroll scroll-smooth"
       >
         <IntroPanel
           onPrev={() => scrollToPanel(activeIndex - 1)}

@@ -21,35 +21,35 @@ export function HowToOrder() {
     <section
       id="about"
       aria-labelledby="how-to-order-heading"
-      className="bg-olive text-foliage py-16 sm:py-24 px-6 sm:px-10 section-enter"
+      className="bg-accent text-on-accent py-12 md:py-24 px-[20px] md:px-10"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="pb-8 hairline-b">
-          <p className="text-[14px] text-foliage/80 mb-2">Process</p>
+        <div className="pb-6 md:pb-8 border-b border-on-accent/30">
+          <p className="text-[14px] text-on-accent/80 mb-2">Process</p>
           <h2
             id="how-to-order-heading"
-            className="font-medium text-[clamp(44px,5.5vw,96px)] leading-[1] tracking-[-0.02em]"
+            className="font-medium text-[2rem] md:text-[clamp(44px,5.5vw,96px)] leading-[1.05] md:leading-[1] tracking-[-0.02em]"
           >
             How to order
           </h2>
         </div>
 
-        {/* Three numbered steps in one row separated by hairlines, text only, no icons */}
-        <ol className="grid grid-cols-1 md:grid-cols-3 hairline-b">
+        {/* Compact vertical list on mobile; 3-column grid on desktop */}
+        <ol className="grid grid-cols-1 md:grid-cols-3 border-b border-on-accent/30 divide-y divide-on-accent/30 md:divide-y-0">
           {steps.map((step, idx) => (
             <li
               key={step.number}
-              className={`py-8 md:py-10 ${
-                idx > 0 ? "hairline-t md:border-t-0 md:pl-8" : ""
-              } ${idx < steps.length - 1 ? "md:pr-8 md:hairline-r" : ""}`}
+              className={`py-4 md:py-10 flex items-baseline gap-4 md:block transition-opacity duration-150 hover:opacity-85 ${
+                idx > 0 ? "md:pl-8" : ""
+              } ${idx < steps.length - 1 ? "md:pr-8 md:border-r md:border-on-accent/30" : ""}`}
             >
-              <span className="font-mono text-[14px] text-foliage/80 block mb-4">
+              <span className="font-mono text-[14px] text-on-accent/80 shrink-0 md:block md:mb-4">
                 {step.number}
               </span>
-              <h3 className="text-[20px] font-medium leading-[1.3] mb-2">
+              <h3 className="text-[16px] md:text-[20px] font-medium leading-[1.3] md:mb-2">
                 {step.title}
               </h3>
-              <p className="text-[16px] leading-[1.5] text-foliage/90">
+              <p className="hidden md:block text-[16px] leading-[1.5] text-on-accent/90">
                 {step.body}
               </p>
             </li>

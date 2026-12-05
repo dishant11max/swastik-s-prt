@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-foliage text-bone font-sans selection:bg-olive selection:text-foliage">
+      <body className="min-h-screen bg-bg text-text font-sans selection:bg-accent selection:text-on-accent">
         {children}
       </body>
     </html>

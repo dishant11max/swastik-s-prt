@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { FestiveTreeStar } from "@/components/FestiveStar";
 
 export function Footer() {
   const whatsappUrl = buildWhatsAppLink();
@@ -72,10 +71,6 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center gap-6 text-muted font-mono text-[13px]">
             <span className="hidden md:inline">GST: Available on counter</span>
-            <span className="inline-flex items-center gap-2">
-              <FestiveTreeStar className="w-5 h-6 text-text" />
-              <span>Season&apos;s Greetings</span>
-            </span>
             <span>&copy; 2026 Swastik Acharya. All rights reserved.</span>
           </div>
         </div>

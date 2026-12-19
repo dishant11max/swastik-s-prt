@@ -12,17 +12,6 @@ export interface Product {
 
 export const PRODUCTS: Product[] = [
   {
-    id: "p-01",
-    slug: "godrej-nav-tal-7-levers-brass-padlock",
-    name: "Godrej Nav-Tal 7-Levers Brass Padlock",
-    brand: "Godrej",
-    category: "Locks & Security",
-    code: "GD-LK-NT70",
-    specification: "Forged solid brass casing, hardened steel shackle, 7-lever security mechanism.",
-    variants: ["50mm", "65mm", "70mm"],
-    image: "/images/godrej-navtal.webp",
-  },
-  {
     id: "p-02",
     slug: "godrej-classic-double-throw-mortise-lock",
     name: "Godrej Classic Double-Throw Mortise Lock Body",

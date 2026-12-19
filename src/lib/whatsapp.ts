@@ -4,7 +4,9 @@ export interface WhatsAppTarget {
 }
 
 export function getWhatsAppNumber(): string {
-  return process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "[phone]";
+  const raw = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919937644276";
+  const digits = raw.replace(/\D/g, "");
+  return digits.length === 10 ? `91${digits}` : digits;
 }
 
 export function buildWhatsAppLink(target?: WhatsAppTarget): string {

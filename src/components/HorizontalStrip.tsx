@@ -112,12 +112,7 @@ export function HorizontalStrip({
         aria-label="Catalogue strip"
         className="w-full flex flex-row overflow-x-auto snap-x snap-mandatory lg:h-[100svh] strip-scroll scroll-smooth"
       >
-        <IntroPanel
-          onPrev={() => scrollToPanel(activeIndex - 1)}
-          onNext={() => scrollToPanel(activeIndex + 1)}
-          canPrev={activeIndex > 0}
-          canNext={activeIndex < totalPanels - 1}
-        />
+        <IntroPanel />
 
         {categories.map((category, idx) => (
           <CategoryPanel

@@ -21,9 +21,14 @@ export function ContactSection() {
         </div>
 
         <div className="py-8 md:py-12 border-b border-on-cream/25 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <p className="text-[16px] md:text-[20px] leading-[1.45] text-on-cream max-w-md">
-            Message directly on WhatsApp for rates, stock availability, or counter pickup.
-          </p>
+          <div className="max-w-md space-y-2">
+            <p className="text-[16px] md:text-[20px] leading-[1.45] text-on-cream">
+              Message directly on WhatsApp for rates, stock availability, or counter pickup.
+            </p>
+            <p className="font-mono text-[14px] text-muted-on-cream">
+              WhatsApp / Call: +91 99376 44276
+            </p>
+          </div>
 
           <a
             href={whatsappUrl}
